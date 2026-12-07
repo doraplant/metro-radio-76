@@ -16,57 +16,67 @@
 <link rel="apple-touch-icon" href="img/art512.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root { --yel: #FFD83A; --pur: #4B2E9E; --pur-d: #24154F; --red: #E3262C; --ink: #17141A; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--yel); -webkit-text-size-adjust: 100%; }
-body { font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; color: var(--pur); background: var(--yel);
-  line-break: strict; padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
-/* 紙のざらつき：反面と同じ、ごくうすく */
-body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20; mix-blend-mode: multiply; opacity: .5;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .16 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+html { background: var(--yel); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 700; color: var(--pur); background: var(--yel);
+  line-break: strict; padding-bottom: calc(160px + env(safe-area-inset-bottom)); position: relative; }
+/* 紙のざらつき：反面と同じ、ごくうすく。ページと一緒に流れる（固定・合成なし）、プレーヤーより下 */
+body::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: .5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .425  0 0 0 0 .1  0 0 0 .16 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .wrap { max-width: 600px; margin: 0 auto; padding: 0 18px; }
 
-/* ピクトグラムの帯 */
-.frieze { display: flex; justify-content: center; gap: 12px; overflow: hidden; height: 46px; align-items: center;
+/* ピクトグラムの帯（幅に合わせて、端で切れない数だけ並べる） */
+.frieze { display: flex; justify-content: space-between; overflow: hidden; height: 42px; align-items: center; padding: 0 10px;
   border-top: 3px solid var(--pur); border-bottom: 3px solid var(--pur); margin: 0 -18px; }
-.frieze svg { flex: none; width: 30px; height: 30px; color: var(--pur); fill: var(--pur); }
+.frieze svg { flex: none; width: 28px; height: 28px; color: var(--pur); fill: var(--pur); }
 
 /* 見出し */
-.mast { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 22px 0 18px; }
-.mast h1 { font-weight: 900; font-size: clamp(30px, 9.2vw, 48px); line-height: 1.08; letter-spacing: .01em; }
-.mast .sub { font-weight: 900; font-size: 13.5px; letter-spacing: .16em; margin-top: 8px; }
-.bolt { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--pur); color: var(--yel); position: relative; text-align: center; }
-.bolt .f { position: absolute; top: 15px; left: 0; right: 0; font-family: 'Archivo Black'; font-size: 11px; letter-spacing: .22em; }
-.bolt .n { position: absolute; top: 30px; left: 0; right: 0; font-family: 'Anton'; font-size: 40px; line-height: 1; }
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0 12px; }
+.mast h1 { font-weight: 900; font-size: clamp(30px, 9vw, 48px); line-height: 1.06; letter-spacing: .01em; }
+.mast .sub { font-weight: 900; font-size: 14px; letter-spacing: .12em; margin-top: 7px; }
+.bolt { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--pur); color: var(--yel); position: relative; text-align: center; }
+.bolt .f { position: absolute; top: 13px; left: 0; right: 0; font-family: 'Archivo Black'; font-size: 10px; letter-spacing: .22em; }
+.bolt .n { position: absolute; top: 26px; left: 0; right: 0; font-family: 'Anton'; font-size: 36px; line-height: 1; }
 .bolt svg { position: absolute; left: 0; top: 0; }
 
+/* 絵は横長に切って、赤い車・東京タワー・月を残す */
 .hero { margin: 0 -18px; border-top: 3px solid var(--pur); border-bottom: 3px solid var(--pur); background: var(--pur); }
-.hero img { display: block; width: 100%; height: auto; }
+.hero img { display: block; width: 100%; height: auto; aspect-ratio: 1.9 / 1; object-fit: cover; object-position: 50% 66%; }
 
-.lead { padding: 22px 0 6px; }
-.lead h2 { font-weight: 900; font-size: clamp(26px, 7.6vw, 38px); line-height: 1.22; }
-.lead p { font-size: 15px; line-height: 1.75; margin-top: 8px; }
-.cta { margin-top: 16px; width: 100%; display: flex; align-items: center; gap: 14px; border: 0; background: var(--pur); color: var(--yel);
-  padding: 14px 16px; min-height: 64px; text-align: left; }
+.lead { padding: 12px 0 6px; }
+.lead h2 { font-weight: 900; font-size: clamp(24px, 6.6vw, 36px); line-height: 1.2; }
+.lead p { font-size: 15px; line-height: 1.75; margin-top: 12px; }
+.cta { margin-top: 10px; width: 100%; display: flex; align-items: center; gap: 14px; border: 0; background: var(--pur); color: var(--yel);
+  padding: 11px 16px; min-height: 60px; text-align: left; }
 .cta .ic { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--yel); color: var(--pur); display: grid; place-items: center; }
 .cta b { display: block; font-weight: 900; font-size: 19px; line-height: 1.25; }
 .cta small { display: block; font-size: 12.5px; font-weight: 700; opacity: .9; margin-top: 2px; }
 
 /* TIME TABLE */
 .tt1 { font-family: 'Archivo Black'; font-size: clamp(48px, 14.5vw, 78px); line-height: .9; letter-spacing: -.03em; margin: 40px 0 6px; }
-.tt2 { font-weight: 900; font-size: 13.5px; letter-spacing: .16em; margin-bottom: 18px; }
+.tt2 { font-weight: 900; font-size: 13.5px; letter-spacing: .16em; margin-bottom: 14px; }
+/* 昔のカーラジオのプリセットキー：押すとその番組へ */
+.presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 24px; }
+.key { display: block; text-decoration: none; text-align: center; background: var(--pur); color: var(--yel); border-radius: 3px 3px 6px 6px;
+  padding: 9px 0 10px; box-shadow: inset 0 -5px 0 var(--pur-d), 0 2px 0 rgba(23, 20, 26, .25); font-family: 'Anton'; font-size: 19px; line-height: 1;
+  -webkit-tap-highlight-color: transparent; }
+.key small { display: block; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 10px; margin-top: 5px; opacity: .9; }
+.key:active, .key.on { transform: translateY(3px); box-shadow: inset 0 -2px 0 var(--pur-d); }
+.key.on { box-shadow: inset 0 3px 0 var(--red), inset 0 -2px 0 var(--pur-d); }
+.prog { scroll-margin-top: 10px; }
 .prog { display: grid; grid-template-columns: 78px 1fr; column-gap: 10px; border-top: 3px solid var(--pur); padding: 12px 0 22px; }
 .prog .tm { font-family: 'Anton'; font-size: 33px; line-height: 1; }
 .prog .tm small { display: block; font-family: 'Zen Kaku Gothic New'; font-weight: 900; font-size: 11px; letter-spacing: .06em; margin-top: 5px; }
 .onair { display: none; margin-top: 10px; font-family: 'Archivo Black'; font-size: 10px; letter-spacing: .12em; line-height: 1;
   background: var(--red); color: #fff; padding: 5px 6px 4px; border-radius: 3px; box-shadow: 0 0 10px rgba(227, 38, 44, .55); width: max-content; }
 .prog.on.playing .onair { display: block; }
-.prog h3 { font-weight: 900; font-size: 22px; line-height: 1.22; word-break: auto-phrase; }
-.lead h2, .songs button .t { word-break: auto-phrase; }
+.prog h3 { font-weight: 900; font-size: 22px; line-height: 1.22; word-break: auto-phrase; overflow-wrap: anywhere; }
+.lead h2, .lead p, .songs button .t { word-break: auto-phrase; overflow-wrap: anywhere; }
 .prog h3.en { font-family: 'Archivo Black'; font-weight: 400; font-size: 20px; letter-spacing: -.01em; }
 .prog .hs { font-weight: 900; font-size: 13px; margin-top: 7px; }
 .prog .ds { font-size: 14px; line-height: 1.7; margin-top: 4px; }
@@ -74,14 +84,23 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   padding: 8px 14px 8px 8px; min-height: 46px; font-weight: 900; font-size: 15px; }
 .listen .ic { width: 30px; height: 30px; border-radius: 50%; background: var(--yel); color: var(--pur); display: grid; place-items: center; flex: none; }
 .listen .d { font-family: 'Anton'; font-weight: 400; font-size: 16px; letter-spacing: .02em; }
-.songs { list-style: none; margin-top: 12px; background: var(--pur); color: var(--yel); padding: 4px 0; }
+.sl { margin-top: 18px; padding-top: 8px; border-top: 1.5px dashed var(--pur); font-weight: 900; font-size: 12.5px; letter-spacing: .04em; }
+.songs { list-style: none; margin-top: 6px; background: var(--pur); color: var(--yel); padding: 4px 0; }
 .songs button { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; background: none; text-align: left;
   padding: 9px 12px; min-height: 44px; font-weight: 900; font-size: 14.5px; line-height: 1.35; }
 .songs button .t { flex: 1; }
 .songs button .t::before { content: "♪ "; }
 .songs button .d { font-family: 'Anton'; font-weight: 400; font-size: 15px; opacity: .85; }
-.songs button.on { background: var(--yel); color: var(--pur); }
-.songs button.on .t::before { content: "▶ "; }
+/* 再生中＝黄色に反転、一時停止中＝黄色の枠だけ */
+.songs button.on { box-shadow: inset 0 0 0 2px var(--yel); }
+.songs button.on .t::before { content: "‖ "; }
+.songs button.on .d::before { content: "一時停止中　"; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 11px; }
+.songs button.on.playing { background: var(--yel); color: var(--pur); box-shadow: inset 0 0 0 3px var(--pur); }
+.songs button.on.playing .t::before { content: "▶ "; }
+.songs button.on.playing .d::before { content: none; }
+/* 押した手ごたえ（読みこみ待ちでも、押せたことがわかるように） */
+.cta:active, .listen:active, .songs button:active, .np:active { filter: brightness(.86); transform: translateY(1px); }
+.ctl button:active { transform: scale(.92); }
 
 /* 会場では */
 .venue { display: grid; gap: 14px; margin-top: 28px; }
@@ -94,23 +113,26 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 
 /* 下の受信機（プレーヤー） */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--pur); color: var(--yel);
-  border-top: 3px solid var(--pur-d); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  border-top: 3px solid var(--pur-d); padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); }
 .player .in { max-width: 600px; margin: 0 auto; }
-.p-top { display: flex; align-items: center; gap: 10px; }
-.lamp { flex: none; font-family: 'Archivo Black'; font-size: 10px; letter-spacing: .12em; line-height: 1; padding: 5px 6px 4px; border-radius: 3px;
+.p-top { display: flex; align-items: center; gap: 8px; }
+.lamp { flex: none; font-family: 'Archivo Black'; font-size: 9.5px; letter-spacing: .12em; line-height: 1; padding: 4px 5px 3px; border-radius: 3px;
   border: 1.5px solid rgba(255, 216, 58, .45); color: rgba(255, 216, 58, .55); }
 .player.playing .lamp { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 0 12px rgba(227, 38, 44, .85); }
-.np { flex: 1; min-width: 0; }
-.np b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 900; font-size: 14.5px; line-height: 1.25; word-break: auto-phrase; }
+/* 番組名を押すと、番組表のその番組（曲）へ */
+.np { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 2px 0; }
+.np b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 900; font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; }
 .np small { display: block; font-weight: 700; font-size: 11.5px; line-height: 1.4; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ctl { flex: none; display: flex; align-items: center; gap: 2px; }
 .ctl button { width: 44px; height: 44px; border: 0; background: none; color: var(--yel); display: grid; place-items: center; border-radius: 50%; position: relative; }
-.ctl button span { position: absolute; bottom: 2px; left: 0; right: 0; font-family: 'Anton'; font-size: 10px; line-height: 1; text-align: center; }
+/* 15・30 は輪の中に */
+.ctl button span { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); margin-top: 1px; font-family: 'Anton'; font-size: 9.5px; line-height: 1; text-align: center; }
+.ctl button.trk span { display: none; }
 .ctl .pp { width: 52px; height: 52px; background: var(--yel); color: var(--pur); }
 .player :focus-visible { outline-color: #fff; }
 
 /* 目盛り窓：昔の受信機のダイヤル。赤い針が今の位置 */
-.dial { position: relative; margin-top: 9px; height: 48px; background: var(--pur-d); border-radius: 4px;
+.dial { position: relative; margin-top: 7px; height: 44px; background: var(--pur-d); border-radius: 4px;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55), 0 0 0 2px #1A0F3C; overflow: hidden; }
 .scale { position: absolute; top: 0; bottom: 0; left: 16px; right: 16px; }
 .scale .tk { position: absolute; bottom: 0; width: 1px; height: 8px; background: rgba(255, 216, 58, .5); }
@@ -118,21 +140,31 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .scale .lb { position: absolute; top: 6px; transform: translateX(-50%); font-family: 'Anton'; font-size: 12.5px; line-height: 1; color: var(--yel); }
 .scale .fill { position: absolute; left: -16px; top: 0; bottom: 0; width: 0; background: linear-gradient(rgba(255, 216, 58, .07), rgba(255, 216, 58, .16)); }
 .dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: pan-y; }
-.dial input::-webkit-slider-runnable-track { height: 48px; background: transparent; }
-.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 48px; border: 0;
+.dial input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 44px; border: 0;
   background: linear-gradient(90deg, transparent 14px, var(--red) 14px 18px, transparent 18px); filter: drop-shadow(0 0 4px rgba(227, 38, 44, .9)); }
-.dial input::-moz-range-track { height: 48px; background: transparent; }
-.dial input::-moz-range-thumb { width: 32px; height: 48px; border: 0; border-radius: 0;
+.dial input::-moz-range-track { height: 44px; background: transparent; }
+.dial input::-moz-range-thumb { width: 32px; height: 44px; border: 0; border-radius: 0;
   background: linear-gradient(90deg, transparent 14px, var(--red) 14px 18px, transparent 18px); }
 .dial input:focus-visible { outline-offset: -3px; }
-.times { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 6px; font-family: 'Anton'; font-size: 13.5px; letter-spacing: .03em; }
-.times .msg { font-family: 'Zen Kaku Gothic New'; font-weight: 700; font-size: 12px; letter-spacing: 0; text-align: center; flex: 1; }
+.times { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; font-family: 'Anton'; font-size: 13.5px; letter-spacing: .03em; }
+.times .lt { display: inline-flex; align-items: center; gap: 8px; }
+.times .msg { font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0; text-align: center; flex: 1; }
 
 @media (min-width: 640px) {
   .prog { grid-template-columns: 112px 1fr; }
   .prog .tm { font-size: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* 大きい画面：暗い紫の机の上に、黄色い番組表を一枚置いた形 */
+@media (min-width: 720px) {
+  html { background: var(--pur-d); }
+  body { max-width: 640px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 3px var(--pur), 0 24px 70px rgba(0, 0, 0, .55); }
+  .player { max-width: 640px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -152,6 +184,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.5" height="15" fill="currentColor"/><rect x="13.5" y="4.5" width="4.5" height="15" fill="currentColor"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 5 A7.5 7.5 0 1 1 4.8 10.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.5 L12 8.5 L7.5 5 Z" fill="currentColor"/></symbol>
     <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M12 5 A7.5 7.5 0 1 0 19.2 10.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.5 L12 8.5 L16.5 5 Z" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><rect x="4.5" y="5" width="2.8" height="14" fill="currentColor"/><path d="M19.5 5 L8.5 12 L19.5 19 Z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.8" height="14" fill="currentColor"/><path d="M4.5 5 L15.5 12 L4.5 19 Z" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
@@ -161,10 +195,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   <header class="mast">
     <div>
       <h1>東京メトロ<br>ラジオ</h1>
-      <div class="sub">金曜よる　夜6時〜深夜</div>
+      <div class="sub">最終回のないラジオ局</div>
     </div>
     <div class="bolt" role="img" aria-label="FM 76.0">
-      <svg width="104" height="104" viewBox="0 0 156 156" aria-hidden="true"><path d="M84 104 L70 128 L80 128 L72 146 L94 120 L83 120 L92 104 Z" fill="#FFD83A"/></svg>
+      <svg width="92" height="92" viewBox="0 0 156 156" aria-hidden="true"><path d="M84 104 L70 128 L80 128 L72 146 L94 120 L83 120 L92 104 Z" fill="#FFD83A"/></svg>
       <div class="f">FM</div><div class="n">76.0</div>
     </div>
   </header>
@@ -172,16 +206,17 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   <div class="hero"><img src="img/cover.jpg" width="1200" height="962" alt="夕暮れの首都高を走る赤いクーペ。うしろにビルの灯りと東京タワー。"></div>
 
   <section class="lead">
-    <h2>聴きのがした方へ。<br>5番組と全16曲を、<br>もう一度。</h2>
-    <p>夜6時から深夜まで、会場で流している番組を、そのまま聴けます。</p>
+    <h2>聴きのがした方へ。</h2>
     <button class="cta" id="cta" type="button">
-      <span class="ic"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span>
-      <span><b>18:00 から、ぜんぶ聴く</b><small>1つ終わると、つぎの番組がそのまま始まります</small></span>
+      <span class="ic"><svg width="18" height="18" aria-hidden="true"><use id="ctaIc" href="#i-play"/></svg></span>
+      <span><b id="ctaB">18:00 から、ぜんぶ聴く</b><small id="ctaS">1つ終わると、つぎの番組がそのまま始まります</small></span>
     </button>
+    <p>夜6時から深夜まで、会場で流している5番組と全16曲を、そのまま聴けます。5番組目が終わると、また18:00から。曲は1曲ずつでも、つづけてでも聴けます。</p>
   </section>
 
   <h2 class="tt1">TIME TABLE</h2>
-  <div class="tt2">東京メトロラジオ　金曜よる</div>
+  <div class="tt2">金曜よる　夜6時〜深夜</div>
+  <nav class="presets" id="presets" aria-label="番組へ移動"></nav>
   <div id="list"></div>
 
   <section class="venue" aria-label="会場では">
@@ -207,8 +242,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 <div class="player" id="player" role="region" aria-label="プレーヤー">
   <div class="in">
     <div class="p-top">
-      <div class="lamp" aria-hidden="true">ON AIR</div>
-      <div class="np"><b id="npTitle"></b><small id="npSub"></small></div>
+      <button type="button" class="np" id="np"><b id="npTitle"></b><small id="npSub"></small></button>
       <div class="ctl">
         <button type="button" id="back" aria-label="15秒もどる"><svg width="24" height="24" aria-hidden="true"><use href="#i-back"/></svg><span>15</span></button>
         <button type="button" class="pp" id="pp" aria-label="再生"><svg width="22" height="22" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -219,7 +253,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
       <div class="scale" id="scale" aria-hidden="true"></div>
       <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="再生位置">
     </div>
-    <div class="times"><span id="tNow">0:00</span><span class="msg" id="msg" role="status"></span><span id="tDur">0:00</span></div>
+    <div class="times"><span class="lt"><span class="lamp" aria-hidden="true">ON AIR</span><span id="tNow">0:00</span></span><span class="msg" id="msg" role="status"></span><span id="tDur">0:00</span></div>
   </div>
 </div>
 
@@ -249,7 +283,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     TR[p.id] = { id: p.id, kind: 'prog', title: p.title, sub: `${p.t}　${p.hosts}`, d: p.d, src: `audio/${p.id}.m4a` };
     PROG_ORDER.push(p.id);
     p.songs.forEach(([id, title, d]) => {
-      TR[id] = { id, kind: 'song', title, sub: `${p.t}「${p.title}」の曲`, d, src: `audio/${id}.m4a` };
+      TR[id] = { id, kind: 'song', prog: p.id, title, sub: `${p.t}「${p.title}」の曲`, d, src: `audio/${id}.m4a` };
       SONG_ORDER.push(id);
     });
   });
@@ -260,15 +294,24 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   const getPos = (id) => { try { return parseFloat(localStorage.getItem(KEY(id))) || 0; } catch (e) { return 0; } };
   const setPos = (id, v) => { try { v > 0 ? localStorage.setItem(KEY(id), String(Math.floor(v))) : localStorage.removeItem(KEY(id)); } catch (e) {} };
 
-  // ---- ピクトグラムの帯 ----
+  // ---- ピクトグラムの帯：幅に合わせて、端で切れない数だけ ----
   const ICONS = ['p-radio', 'p-phone', 'p-note', 'p-car', 'p-cup', 'p-moon', 'p-mail', 'p-mic', 'p-umb', 'p-tower'];
-  document.querySelectorAll('.frieze').forEach((f, k) => {
-    let h = '';
-    for (let i = 0; i < 26; i++) h += `<svg viewBox="0 0 40 40"><use href="#${ICONS[(i + k * 3) % ICONS.length]}"/></svg>`;
-    f.innerHTML = h;
-  });
+  function fillFriezes() {
+    document.querySelectorAll('.frieze').forEach((f, k) => {
+      const n = Math.max(4, Math.floor((f.clientWidth - 20 + 10) / (28 + 10)));
+      if (+f.dataset.n === n) return;
+      f.dataset.n = n;
+      let h = '';
+      for (let i = 0; i < n; i++) h += `<svg viewBox="0 0 40 40"><use href="#${ICONS[(i + k * 3) % ICONS.length]}"/></svg>`;
+      f.innerHTML = h;
+    });
+  }
+  fillFriezes();
+  let rz = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(fillFriezes); });
 
-  // ---- 番組表 ----
+  // ---- プリセットキーと番組表 ----
+  $('presets').innerHTML = PROGS.map((p) => `<a class="key" id="key-${p.id}" href="#row-${p.id}">${p.t}<small>${p.s}</small></a>`).join('');
   const list = $('list');
   list.innerHTML = PROGS.map((p) => `
     <article class="prog" id="row-${p.id}">
@@ -278,6 +321,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
         <div class="hs">${p.hosts}</div>
         <p class="ds">${p.ds}</p>
         <button type="button" class="listen" data-id="${p.id}"></button>
+        <div class="sl">オンエア曲　1曲ずつも聴けます</div>
         <ul class="songs" aria-label="${p.title} の曲">
           ${p.songs.map(([id, t, d]) => `<li><button type="button" data-id="${id}"><span class="t">${t}</span><span class="d">${fmt(d)}</span></button></li>`).join('')}
         </ul>
@@ -287,7 +331,14 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   // ---- 再生 ----
   const audio = new Audio();
   audio.preload = 'none';
+  // pendingSeek：つづきの位置。iPhone ではメタデータが来てもすぐには飛べないことがあるので、飛べた時に消す
   let cur = null, pendingSeek = 0, lastSaved = 0, dragging = false;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 番組だけ、どこまで聴いたかを覚える（曲は毎回あたまから）
+  function savePos() {
+    if (cur && cur.kind === 'prog' && !pendingSeek && !audio.ended && audio.currentTime > 0) setPos(cur.id, audio.currentTime);
+  }
 
   function buildScale(d) {
     const sc = $('scale');
@@ -297,7 +348,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
       const x = (t / d * 100).toFixed(3);
       const m = t % major === 0;
       h += `<div class="tk${m ? ' m' : ''}" style="left:${x}%"></div>`;
-      if (m) h += `<div class="lb" style="left:${x}%">${t / 60}</div>`;
+      // 0 は左下の 0:00 があるので書かない（赤い針と重なる）
+      if (m && t > 0) h += `<div class="lb" style="left:${x}%">${t / 60}</div>`;
     }
     sc.innerHTML = h;
   }
@@ -309,10 +361,12 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     $('pp').querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
     PROGS.forEach((p) => {
       const row = $('row-' + p.id), isCur = cur && cur.id === p.id;
+      const inProg = cur && (isCur || (cur.kind === 'song' && cur.prog === p.id));
       row.classList.toggle('on', !!isCur);
       row.classList.toggle('playing', !!isCur && playing);
+      $('key-' + p.id).classList.toggle('on', !!inProg);
       const b = row.querySelector('.listen');
-      const pos = isCur ? audio.currentTime : getPos(p.id);
+      const pos = isCur ? (audio.currentTime || pendingSeek) : getPos(p.id);
       let label, icon = '#i-play';
       if (isCur && playing) { label = '一時停止'; icon = '#i-pause'; }
       else if (pos > 20 && pos < p.d - 20) label = `つづきから ${fmt(pos)}`;
@@ -322,7 +376,33 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     document.querySelectorAll('.songs button').forEach((b) => {
       const on = !!cur && cur.id === b.dataset.id;
       b.classList.toggle('on', on);
+      b.classList.toggle('playing', on && playing);
       b.setAttribute('aria-pressed', on && playing ? 'true' : 'false');
+    });
+    // 上の大きいボタン：18:00 の番組に途中まで聴いた分があれば「つづきから」
+    const p1cur = cur && cur.id === 'p1';
+    const p1pos = p1cur ? (audio.currentTime || pendingSeek) : getPos('p1');
+    if (p1cur && playing) {
+      $('ctaB').textContent = '18:00 の番組を再生中'; $('ctaIc').setAttribute('href', '#i-pause');
+      $('ctaS').textContent = '1つ終わると、つぎの番組がそのまま始まります';
+    } else if (p1pos > 20 && p1pos < TR.p1.d - 20) {
+      $('ctaB').textContent = '18:00 のつづきから聴く'; $('ctaIc').setAttribute('href', '#i-play');
+      $('ctaS').textContent = `${fmt(p1pos)} から。1つ終わると、つぎの番組がそのまま始まります`;
+    } else {
+      $('ctaB').textContent = '18:00 から、ぜんぶ聴く'; $('ctaIc').setAttribute('href', '#i-play');
+      $('ctaS').textContent = '1つ終わると、つぎの番組がそのまま始まります';
+    }
+  }
+
+  // 番組のときは 15秒もどる／30秒すすむ、曲のときは 前の曲／次の曲
+  function paintControls() {
+    const song = cur && cur.kind === 'song';
+    [['back', song ? '#i-prev' : '#i-back', song ? '前の曲' : '15秒もどる'],
+     ['fwd', song ? '#i-next' : '#i-fwd', song ? '次の曲' : '30秒すすむ']].forEach(([id, icon, label]) => {
+      const b = $(id);
+      b.classList.toggle('trk', !!song);
+      b.setAttribute('aria-label', label);
+      b.querySelector('use').setAttribute('href', icon);
     });
   }
 
@@ -336,18 +416,21 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     const fill = $('fill'); if (fill) fill.style.width = `calc(${(t / d * 100).toFixed(3)}% + 16px)`;
   }
 
-  function select(id) {
-    if (cur && cur.id !== id && audio.currentTime > 0) setPos(cur.id, audio.currentTime);
+  function select(id, fromStart) {
+    if (cur && cur.id !== id) savePos();
+    if (fromStart) setPos(id, 0);
     cur = TR[id];
     $('npTitle').textContent = cur.title;
     $('npSub').textContent = cur.sub;
     $('seek').max = Math.floor(cur.d);
     buildScale(cur.d);
-    const saved = getPos(id);
+    const saved = cur.kind === 'prog' ? getPos(id) : 0;
     pendingSeek = saved > 5 && saved < cur.d - 5 ? saved : 0;
+    lastSaved = pendingSeek;
+    dragging = false;
     audio.src = cur.src;
     $('msg').textContent = '';
-    paintTime(); paintRows();
+    paintTime(); paintRows(); paintControls();
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: cur.title, artist: STATION, album: cur.sub,
         artwork: [{ src: 'img/art512.jpg', sizes: '512x512', type: 'image/jpeg' }] });
@@ -355,6 +438,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   }
 
   function play() {
+    if (audio.readyState < 3) $('msg').textContent = '読みこみ中…';
     const p = audio.play();
     if (p && p.catch) p.catch(() => { $('msg').textContent = 'もう一度 ▶ を押してください'; });
   }
@@ -364,54 +448,85 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     select(id); play();
   }
 
-  audio.addEventListener('loadedmetadata', () => { if (pendingSeek) { audio.currentTime = pendingSeek; pendingSeek = 0; } });
+  // 番組なら前後の番組へ（今の番組の聴いた位置は残す）、曲なら前後の曲をあたまから
+  function stepTrack(delta) {
+    if (!cur) return;
+    const order = cur.kind === 'prog' ? PROG_ORDER : SONG_ORDER;
+    const next = order[(order.indexOf(cur.id) + delta + order.length) % order.length];
+    select(next); play();
+  }
+
+  // つづきの位置へ飛ぶ。飛べる範囲（seekable）が届いてから。届かないまま再生できる状態になったら、とにかく一度試す
+  function applySeek(e) {
+    if (!pendingSeek || audio.readyState < 1) return;
+    const s = audio.seekable;
+    const ok = s && s.length > 0 && s.end(s.length - 1) >= pendingSeek - 1;
+    if (!ok && !(e && e.type === 'canplay')) return;
+    try { audio.currentTime = pendingSeek; } catch (err) { return; }
+    lastSaved = pendingSeek; pendingSeek = 0;
+  }
+  ['loadedmetadata', 'durationchange', 'progress', 'canplay'].forEach((ev) => audio.addEventListener(ev, applySeek));
+
   audio.addEventListener('timeupdate', () => {
     paintTime();
-    if (cur && Math.abs(audio.currentTime - lastSaved) > 5) { lastSaved = audio.currentTime; setPos(cur.id, audio.currentTime); }
+    if (!pendingSeek && Math.abs(audio.currentTime - lastSaved) > 5) { lastSaved = audio.currentTime; savePos(); }
   });
   audio.addEventListener('play', paintRows);
   audio.addEventListener('playing', () => { $('msg').textContent = ''; paintRows(); });
-  audio.addEventListener('pause', () => { if (cur) setPos(cur.id, audio.currentTime); paintRows(); });
+  audio.addEventListener('pause', () => { savePos(); paintRows(); });
   audio.addEventListener('waiting', () => { $('msg').textContent = '読みこみ中…'; });
   audio.addEventListener('error', () => { $('msg').textContent = '読みこめませんでした。電波のよいところで、もう一度 ▶ を'; paintRows(); });
   audio.addEventListener('ended', () => {
-    setPos(cur.id, 0);
+    if (cur.kind === 'prog') setPos(cur.id, 0);
     const order = cur.kind === 'prog' ? PROG_ORDER : SONG_ORDER;
     const next = order[(order.indexOf(cur.id) + 1) % order.length];
-    select(next); setPos(next, 0); pendingSeek = 0; play();
+    select(next, true); play();
   });
 
   list.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) start(b.dataset.id); });
   $('cta').addEventListener('click', () => {
-    if (cur && cur.id === 'p1' && !audio.paused) return;
-    select('p1'); setPos('p1', 0); pendingSeek = 0; audio.currentTime = 0; play();
+    if (cur && cur.id === 'p1') { if (audio.paused) play(); return; }
+    select('p1'); play();
   });
   $('pp').addEventListener('click', () => { audio.paused ? play() : audio.pause(); });
+  // 番組名を押すと、番組表のその番組（曲）まで戻る
+  $('np').addEventListener('click', () => {
+    if (!cur) return;
+    const el = cur.kind === 'prog' ? $('row-' + cur.id) : list.querySelector(`.songs button[data-id="${cur.id}"]`);
+    if (el) el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: cur.kind === 'prog' ? 'start' : 'center' });
+  });
   const jump = (s) => {
     if (!cur) return;
-    if (audio.readyState < 1) { pendingSeek = Math.min(cur.d, Math.max(0, (pendingSeek || 0) + s)); paintTime(); return; }
-    audio.currentTime = Math.min(cur.d - 1, Math.max(0, audio.currentTime + s));
+    const clamp = (v) => Math.min(cur.d - 1, Math.max(0, v));
+    if (audio.readyState < 1 || pendingSeek) { pendingSeek = clamp((pendingSeek || audio.currentTime || 0) + s); paintTime(); applySeek(); return; }
+    audio.currentTime = clamp(audio.currentTime + s);
   };
-  $('back').addEventListener('click', () => jump(-15));
-  $('fwd').addEventListener('click', () => jump(30));
+  $('back').addEventListener('click', () => { cur && cur.kind === 'song' ? stepTrack(-1) : jump(-15); });
+  $('fwd').addEventListener('click', () => { cur && cur.kind === 'song' ? stepTrack(1) : jump(30); });
+
+  // 目盛り窓のドラッグ。指が外れたり、システムの操作で途切れたりしても、必ず放したことにする
   const seek = $('seek');
-  seek.addEventListener('input', () => { dragging = true; paintTime(); });
-  seek.addEventListener('change', () => {
+  function commitSeek() {
+    if (!dragging || !cur) return;
     dragging = false;
     const v = +seek.value;
-    if (audio.readyState < 1) { pendingSeek = v; setPos(cur.id, v); paintTime(); paintRows(); }
-    else audio.currentTime = v;
-  });
+    if (audio.readyState < 1) { pendingSeek = v; if (cur.kind === 'prog') setPos(cur.id, v); paintTime(); paintRows(); }
+    else { pendingSeek = 0; lastSaved = v; audio.currentTime = v; }
+  }
+  seek.addEventListener('input', () => { dragging = true; paintTime(); });
+  ['change', 'pointerup', 'pointercancel', 'touchend', 'touchcancel', 'lostpointercapture', 'blur'].forEach((ev) => seek.addEventListener(ev, commitSeek));
 
   if ('mediaSession' in navigator) {
     const ms = navigator.mediaSession;
-    ms.setActionHandler('play', play);
-    ms.setActionHandler('pause', () => audio.pause());
-    ms.setActionHandler('seekbackward', () => jump(-15));
-    ms.setActionHandler('seekforward', () => jump(30));
-    ms.setActionHandler('nexttrack', () => audio.dispatchEvent(new Event('ended')));
+    const set = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+    set('play', play);
+    set('pause', () => audio.pause());
+    set('seekbackward', () => jump(-15));
+    set('seekforward', () => jump(30));
+    set('previoustrack', () => stepTrack(-1));
+    set('nexttrack', () => stepTrack(1));
   }
-  window.addEventListener('pagehide', () => { if (cur && audio.currentTime > 0) setPos(cur.id, audio.currentTime); });
+  window.addEventListener('pagehide', savePos);
 
   select('p1');
 })();
