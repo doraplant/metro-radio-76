@@ -102,6 +102,43 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .cta:active, .listen:active, .songs button:active, .np:active { filter: brightness(.86); transform: translateY(1px); }
 .ctl button:active { transform: scale(.92); }
 
+/* 上：パーソナリティと局のことへ */
+.cta2 { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 3px solid var(--pur); color: var(--pur);
+  text-decoration: none; padding: 10px 14px; min-height: 50px; font-weight: 900; font-size: 15.5px; -webkit-tap-highlight-color: transparent; }
+.cta2 small { display: block; font-size: 11.5px; font-weight: 700; margin-top: 1px; }
+.cta2 svg { flex: none; }
+.cta2:active { background: rgba(75, 46, 158, .1); }
+/* 番組ごとの電話テーマ */
+.prog .th { margin-top: 9px; font-weight: 900; font-size: 13.5px; line-height: 1.5; }
+.prog .th i { font-style: normal; display: inline-block; background: var(--red); color: #fff; font-size: 11px; padding: 1px 6px 2px; margin-right: 6px; vertical-align: .1em; }
+
+/* パーソナリティ */
+.sec-h { margin-top: 44px; }
+.tt1.s { font-size: clamp(44px, 13vw, 72px); }
+.pa { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; border-top: 3px solid var(--pur); padding: 14px 0 20px; }
+.pa img, .pm img { display: block; width: 100%; height: auto; }
+.pa h3 { font-weight: 900; font-size: 24px; line-height: 1.2; }
+.pa h3 small { display: block; font-size: 11px; letter-spacing: .14em; margin-top: 3px; }
+.rl { display: inline-block; margin-top: 7px; background: var(--pur); color: var(--yel); font-weight: 900; font-size: 12px; line-height: 1.4; padding: 2px 7px 3px; }
+.pa ul { grid-column: 1 / -1; list-style: none; margin-top: 12px; font-size: 14.5px; line-height: 1.7; }
+.pa li { padding: 5px 0 5px 1.1em; text-indent: -1.1em; border-top: 1.5px dotted var(--pur); word-break: auto-phrase; overflow-wrap: anywhere; }
+.pa li::before { content: "● "; font-size: .6em; vertical-align: .25em; }
+.minor { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 3px solid var(--pur); padding-top: 14px; }
+.pm { background: var(--pur); color: var(--yel); padding: 12px 12px 14px; }
+.pm .hd { display: grid; grid-template-columns: 52px 1fr; column-gap: 9px; align-items: center; }
+.pm img { border-radius: 50%; background: var(--yel); }
+.pm h3 { font-weight: 900; font-size: 15.5px; line-height: 1.25; }
+.pm .r { font-size: 10.5px; font-weight: 700; margin-top: 2px; }
+.pm p { font-size: 12.5px; line-height: 1.65; margin-top: 8px; word-break: auto-phrase; overflow-wrap: anywhere; }
+.pm q { quotes: "「" "」"; font-weight: 900; }
+
+/* この局のこと */
+.notes { list-style: none; border-top: 3px solid var(--pur); }
+.notes li { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; padding: 13px 0 14px; border-bottom: 1.5px dotted var(--pur);
+  font-size: 15px; line-height: 1.75; word-break: auto-phrase; overflow-wrap: anywhere; }
+.notes svg { width: 36px; height: 36px; color: var(--pur); fill: var(--pur); margin-top: 2px; }
+.notes b { font-weight: 900; }
+
 /* 会場では */
 .venue { display: grid; gap: 14px; margin-top: 28px; }
 .venue > div { border: 3px solid var(--pur); padding: 14px 16px 16px; font-size: 14px; line-height: 1.75; }
@@ -211,6 +248,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
       <span class="ic"><svg width="18" height="18" aria-hidden="true"><use id="ctaIc" href="#i-play"/></svg></span>
       <span><b id="ctaB">18:00 から、ぜんぶ聴く</b><small id="ctaS">1つ終わると、つぎの番組がそのまま始まります</small></span>
     </button>
+    <a class="cta2" href="#people"><span>パーソナリティと、この局のこと<small>放送だけではわからない話</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 L12 16 L20 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
     <p>夜6時から深夜まで、会場で流している5番組と全16曲を、そのまま聴けます。5番組目が終わると、また18:00から。曲は1曲ずつでも、つづけてでも聴けます。</p>
   </section>
 
@@ -218,6 +256,72 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   <div class="tt2">金曜よる　夜6時〜深夜</div>
   <nav class="presets" id="presets" aria-label="番組へ移動"></nav>
   <div id="list"></div>
+
+  <section aria-labelledby="h-people" id="people" class="sec-h">
+    <h2 class="tt1 s" id="h-people">VOICES</h2>
+    <div class="tt2">今夜の声　5人</div>
+
+      <article class="pa">
+        <img src="img/people/matsuda.png" width="320" height="320" alt="松田健一の似顔絵">
+        <div><h3>松田健一<small>まつだ けんいち</small></h3><span class="rl">18:00・19:30・20:30・22:45</span></div>
+        <ul>
+          <li>失敗談を笑いにする、話の長い兄貴分。説教はしない。</li>
+          <li>自分の恥ずかしい話なら、家から局まで三十分、ノンストップで話せる。</li>
+          <li>小さい字は、眼鏡を探すところから。</li>
+          <li>娘の机には「お父さんへ、冷蔵庫のプリン食べないで」の貼り紙。</li>
+          <li>朝は不機嫌。深夜の番組の前には、のど飴を三つ。</li>
+        </ul>
+      </article>
+      <article class="pa">
+        <img src="img/people/miho.png" width="320" height="320" alt="高橋美穂の似顔絵">
+        <div><h3>高橋美穂<small>たかはし みほ</small></h3><span class="rl">全5番組</span></div>
+        <ul>
+          <li>相づちの多い、元気なパートナー。5番組すべてに出ているのは彼女だけ。夜10時は、レイコさんの番組におじゃましている。</li>
+          <li>上京組。一人暮らしを始める日、母に電球の買い置きを持たされた。</li>
+          <li>いまも母からの電話は「お米、足りてる？」。</li>
+          <li>神保町に、仕事帰りに寄る二階の小さな店がある。いつも同じ席が空いている。</li>
+          <li>電車で開いた本は、三日間ずっと十ページ目。</li>
+        </ul>
+      </article>
+      <article class="pa">
+        <img src="img/people/reiko.png" width="320" height="320" alt="レイコの似顔絵">
+        <div><h3>レイコ<small>REIKO</small></h3><span class="rl">22:00　十時の微光・ほっと一息</span></div>
+        <ul>
+          <li>夜10時、ひとりでマイクに向かう、低い声の人。</li>
+          <li>六、七年使っている茶色い革の鞄。買ったときは、もっと明るい色だった。</li>
+          <li>いま読んでいるのは、随筆集『台所の窓』。大事件は起きない本。</li>
+          <li>遅くなった日は、車を停めて、ラジオで一曲、最後まで聴いてから帰る。</li>
+          <li>手紙の最後には、日にちを書く。</li>
+        </ul>
+      </article>
+
+    <div class="minor">
+      <article class="pm">
+        <div class="hd"><img src="img/people/news.png" width="320" height="320" alt=""><div><h3>報道部・山本</h3><div class="r">19:30 ニュース／ナイター中継</div></div></div>
+        <p>城東球場からナイター中継。<q>まだ二対五です。</q>松田さんからは毎回「風邪ひかないようにね！」</p>
+      </article>
+      <article class="pm">
+        <div class="hd"><img src="img/people/traffic.png" width="320" height="320" alt=""><div><h3>交通情報センター</h3><div class="r">18:00 首都圏交通情報</div></div></div>
+        <p>約50秒をひと息で。<q>船橋の駅で迎えの車を待っている方、屋根のある所でお待ちください。</q>送り出しは「はい、ご苦労様でした！」</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notes" class="sec-h">
+    <h2 class="tt1 s" id="h-notes">NOTES</h2>
+    <div class="tt2">放送ではわからない、この局のこと</div>
+    <ul class="notes">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-umb"/></svg><span>いつも同じ、<b>小雨の金曜の夜</b>です。夜10時45分の番組が終わると、また夕方6時から。だから最終回がありません。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-moon"/></svg><span>局の時計は、会場の時計と合っていません。<b>おたよりが届くほど、その夜は少しずつ長く</b>なります。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-mic"/></svg><span>パーソナリティがいるのは、<b>少し昔の東京のスタジオ</b>。会場のことも、あなたがどの時代から電話しているのかも、知りません。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-mail"/></svg><span>今日の話をしてみてください。「暖冬で雪が心配」と言えば、「日本の四季はまだまだはっきりしてますよ」。<b>あちらの常識で、返事がきます。</b></span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-phone"/></svg><span>電話はまず交換台へ。<b>「お電話メモ」</b>になってスタジオに届き、今の話題が終わったところで読まれます。待つ数分も、番組のうちです。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-cup"/></svg><span>お名前・住所・電話番号は、放送では伏せます。<b>番組への文句も、そのまま読みます。</b></span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-note"/></svg><span>16曲は、<b>この局でしか流れていない歌</b>です。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-car"/></svg><span>CMのお店も、東都電鉄も、東都クラウンズも、<b>すべて架空</b>です。</span></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#p-radio"/></svg><span>音は、<b>あの頃のラジオで聴いた感じ</b>に寄せてあります。</span></li>
+    </ul>
+  </section>
 
   <section class="venue" aria-label="会場では">
     <div class="inv">
@@ -278,6 +382,9 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
       songs: [['E23-S1', '待ち合わせの五分前', 196.4], ['E23-S2', '箱のままのリボン', 199.9], ['E23-S3', '雨がやんだら', 189.6]] },
   ];
   const STATION = '東京メトロラジオ FM 76.0';
+  // 番組の中で募集している電話のテーマ（台本どおり）
+  const THEMES = { p1: 'ごめん！今夜、予定変更させて！', p2: '今日のニュース、ひとこと言わせて！', p3: 'さあ困った！私の絶体絶命',
+    p4: '今夜、あなたの手元にあるお気に入り', p5: '昼間は絶対言えない、大人のヒミツ' };
   const TR = {}, PROG_ORDER = [], SONG_ORDER = [];
   PROGS.forEach((p) => {
     TR[p.id] = { id: p.id, kind: 'prog', title: p.title, sub: `${p.t}　${p.hosts}`, d: p.d, src: `audio/${p.id}.m4a` };
@@ -320,6 +427,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
         <h3${p.en ? ' class="en"' : ''}>${p.title}</h3>
         <div class="hs">${p.hosts}</div>
         <p class="ds">${p.ds}</p>
+        <div class="th"><i>電話テーマ</i>「${THEMES[p.id]}」</div>
         <button type="button" class="listen" data-id="${p.id}"></button>
         <div class="sl">オンエア曲　1曲ずつも聴けます</div>
         <ul class="songs" aria-label="${p.title} の曲">
